@@ -4,21 +4,14 @@ import (
 	_ "embed"
 	"fmt"
 	"slices"
+	"strings"
 )
 
 //go:embed input.txt
 var input string
 
 const StartingWaypoint = 'r'
-
-var WAYPOINTS = map[rune]int{
-	'r': 0,
-	'o': 1,
-	'y': 2,
-	'g': 3,
-	'b': 4,
-	'v': 5,
-}
+const WAYPOINTS = "roygbv"
 
 func main() {
 	//fmt.Println(totalDistance(input))
@@ -38,18 +31,24 @@ func totalDistance(program string) int {
 }
 
 func waypointDistance(start rune, end rune) int {
+	startI := strings.IndexRune(WAYPOINTS, start)
+	endI := strings.IndexRune(WAYPOINTS, end)
+
 	if start == end {
 		return len(WAYPOINTS)
-	} else if WAYPOINTS[start] < WAYPOINTS[end] {
-		return WAYPOINTS[end] - WAYPOINTS[start]
+	} else if startI < endI {
+		return endI - startI
 	} else {
-		return len(WAYPOINTS) - WAYPOINTS[start] + WAYPOINTS[end]
+		return len(WAYPOINTS) - startI + endI
 	}
 }
 
 func longestDistance(program string) int {
 	chars := []rune(program)
 	slices.SortFunc(chars, func(a rune, b rune) int {
+		aI := strings.IndexRune(WAYPOINTS, a)
+		bI := strings.IndexRune(WAYPOINTS, b)
+
 		if a == 'r' {
 			return -1
 		}
@@ -57,10 +56,10 @@ func longestDistance(program string) int {
 			return 1
 		}
 
-		if WAYPOINTS[a] < WAYPOINTS[b] {
+		if aI < bI {
 			return 1
 		}
-		if WAYPOINTS[a] > WAYPOINTS[b] {
+		if aI > bI {
 			return -1
 		}
 		return 0
