@@ -14,7 +14,7 @@ const StartingWaypoint = 'r'
 const WAYPOINTS = "roygbv"
 
 func main() {
-	//fmt.Println(totalDistance(input))
+	fmt.Println(totalDistance(input))
 	fmt.Println(longestDistance(input))
 }
 
@@ -34,13 +34,11 @@ func waypointDistance(start rune, end rune) int {
 	startI := strings.IndexRune(WAYPOINTS, start)
 	endI := strings.IndexRune(WAYPOINTS, end)
 
+	n := len(WAYPOINTS)
 	if start == end {
-		return len(WAYPOINTS)
-	} else if startI < endI {
-		return endI - startI
-	} else {
-		return len(WAYPOINTS) - startI + endI
+		return n
 	}
+	return (endI - startI + n) % n
 }
 
 func longestDistance(program string) int {
@@ -49,6 +47,9 @@ func longestDistance(program string) int {
 		aI := strings.IndexRune(WAYPOINTS, a)
 		bI := strings.IndexRune(WAYPOINTS, b)
 
+		if a == b {
+			return 0
+		}
 		if a == 'r' {
 			return -1
 		}
