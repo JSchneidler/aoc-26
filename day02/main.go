@@ -3,6 +3,7 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 )
 
 //go:embed input.txt
@@ -20,7 +21,8 @@ var WAYPOINTS = map[rune]int{
 }
 
 func main() {
-	fmt.Println(totalDistance(input))
+	//fmt.Println(totalDistance(input))
+	fmt.Println(longestDistance(input))
 }
 
 func totalDistance(program string) int {
@@ -43,4 +45,26 @@ func waypointDistance(start rune, end rune) int {
 	} else {
 		return len(WAYPOINTS) - WAYPOINTS[start] + WAYPOINTS[end]
 	}
+}
+
+func longestDistance(program string) int {
+	chars := []rune(program)
+	slices.SortFunc(chars, func(a rune, b rune) int {
+		if a == 'r' {
+			return -1
+		}
+		if b == 'r' {
+			return 1
+		}
+
+		if WAYPOINTS[a] < WAYPOINTS[b] {
+			return 1
+		}
+		if WAYPOINTS[a] > WAYPOINTS[b] {
+			return -1
+		}
+		return 0
+	})
+
+	return totalDistance(string(chars))
 }

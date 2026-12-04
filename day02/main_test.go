@@ -16,6 +16,13 @@ func assertTotalDistance(t *testing.T, program string, expected int) {
 	}
 }
 
+func assertLongestDistance(t *testing.T, program string, expected int) {
+	d := longestDistance(program)
+	if d != expected {
+		t.Errorf("Total distance of %s should be %d, got %d", program, expected, d)
+	}
+}
+
 func TestWaypointDistance(t *testing.T) {
 	// Standard distances
 	assertWaypointDistance(t, 'r', 'o', 1)
@@ -40,4 +47,10 @@ func TestTotalDistance(t *testing.T) {
 	assertTotalDistance(t, "roygbv", 11)
 	assertTotalDistance(t, "vbgyor", 30)
 	assertTotalDistance(t, "vvvvvv", 35)
+}
+
+func TestLongestDistance(t *testing.T) {
+	//assertLongestDistance(t, "vrvbvg", 33)
+	assertLongestDistance(t, "groovyyoyo", 55)
+	assertLongestDistance(t, "roygbvroygbvroygbv", 103)
 }
